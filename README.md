@@ -658,6 +658,16 @@ Add badges near the top of your project `README.md`:
 ![Docker Image](https://github.com/mrckurz/cicd-01/actions/workflows/docker.yml/badge.svg)
 
 
+# LVA-Lecture 05: Delivery Pipelines, Deployment Strategies & CI/CD Tools
+
+This lecture has no demo steps in this repository. Its demos use separate projects:
+
+- **Kubernetes / Minikube deployment (GitHub Actions pipeline):** https://github.com/mrckurz/cicd-workshop
+  (Go service, Docker image on Docker Hub, `minikube-deployment.yaml`, `redeploy.sh`; step-by-step branches `step-1-base-setup` … `step-5-deploy-minikube`)
+- **GitLab CI/CD pipeline:** https://gitlab.com/kurzmarc/cicd-workshop
+
+---
+
 # LVA-Lecture 06: Vulnerability Scanning
 
 ## Goals
