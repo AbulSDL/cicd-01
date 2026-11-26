@@ -668,7 +668,16 @@ This lecture has no demo steps in this repository. Its demos use separate projec
 
 ---
 
-# LVA-Lecture 06: Vulnerability Scanning
+# LVA-Lecture 06: Testing Strategies & Mobile App Deployment
+
+This lecture has no demo steps in this repository.
+
+---
+
+# LVA-Lecture 07: Security & Vulnerability Scanning
+
+> The lecture was renumbered in WS 2026/27 (formerly Lecture 06). The demo branch keeps its name `lecture-06/demo-02`.
+> The local live demo with an intentionally insecure app is in https://github.com/mrckurz/security-demo.
 
 ## Goals
 - Scan the IaC Files and Images/Containers for Security issues and CVEs.
