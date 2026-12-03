@@ -6,7 +6,7 @@ COPY pom.xml .
 COPY src ./src
 
 # Baue und liste auf, damit wir sehen, was im target/ liegt
-RUN mvn -B -DskipTests=false package && ls -la target
+RUN mvn -B -DskipTests=false package dependency:copy-dependencies -DincludeScope=runtime
 
 
 # ===== STAGE 2: Runtime =====
@@ -16,8 +16,10 @@ WORKDIR /app
 # Kopiere das erzeugte JAR aus target nach /app/app.jar
 COPY --from=build /app/target/*.jar /app/app.jar
 
+COPY --from=build /app/target/dependency/ /app/lib/
+
 # Wenn kein Main-Manifest vorhanden ist: starte per FQCN - fully qualified name (deine Main-Klasse)
-ENTRYPOINT ["java","-cp","/app/app.jar","com.example.hello.App"]
+ENTRYPOINT ["java", "-cp", "/app/app.jar:/app/lib/*", "com.example.hello.App"]
 
 # Falls deine App ein HTTP-Server ist, öffne den Port:
 # EXPOSE 8080
